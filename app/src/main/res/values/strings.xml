@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">My AI</string>
+    <string name="tagline_bilingual">Ask in English or हिंदी • Create AI Art</string>
+    <string name="sign_in_title">Welcome back</string>
+    <string name="sign_up_title">Create your account</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="signup_with_google">Sign up with Google</string>
+    <string name="new_chat">New Chat</string>
+    <string name="chat_placeholder">Ask anything in English or हिंदी…</string>
+    <string name="imagine_placeholder">Describe the image you want to create…</string>
+    <string name="generate_image">Generate Art</string>
+    <string name="upgrade_pro">Upgrade to Pro</string>
+    <string name="sign_out">Sign Out</string>
+</resources>

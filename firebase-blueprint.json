@@ -1,0 +1,240 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile, AI preferences, subscription plan tier, and daily usage counters.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address (owner-private)."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile photo URL."
+        },
+        "planTier": {
+          "type": "string",
+          "enum": ["FREE", "PREMIUM"],
+          "description": "Active subscription tier."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["AUTO", "ENGLISH", "HINDI"],
+          "description": "Preferred AI response language."
+        },
+        "preferredTone": {
+          "type": "string",
+          "enum": ["BALANCED", "CONCISE", "CREATIVE"],
+          "description": "Preferred AI assistant tone."
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["NEBULA_DARK", "MIDNIGHT_BLUE", "LIGHT"],
+          "description": "App visual theme preference."
+        },
+        "dailyMessagesUsed": {
+          "type": "integer",
+          "description": "Messages sent today."
+        },
+        "dailyImagesUsed": {
+          "type": "integer",
+          "description": "Images generated today."
+        },
+        "usageDateKey": {
+          "type": "string",
+          "description": "UTC/local date string YYYY-MM-DD for daily quota reset."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "planTier",
+        "preferredLanguage",
+        "preferredTone",
+        "themeMode",
+        "dailyMessagesUsed",
+        "dailyImagesUsed",
+        "usageDateKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A chat session belonging to a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Conversation title."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Preview snippet of the latest message."
+        },
+        "languageMode": {
+          "type": "string",
+          "enum": ["AUTO", "ENGLISH", "HINDI"],
+          "description": "Language mode used in this chat."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages in this chat."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "lastMessagePreview",
+        "languageMode",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single message turn inside a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Parent conversation ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["USER", "MODEL"],
+          "description": "Author role."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text content."
+        },
+        "languageTag": {
+          "type": "string",
+          "enum": ["AUTO", "ENGLISH", "HINDI"],
+          "description": "Language mode tag."
+        },
+        "hasAttachment": {
+          "type": "boolean",
+          "description": "Whether the user turn included an image attachment."
+        },
+        "modelName": {
+          "type": "string",
+          "description": "Optional Gemini model identifier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "conversationId",
+        "role",
+        "text",
+        "languageTag",
+        "hasAttachment",
+        "createdAt"
+      ]
+    },
+    "GeneratedImage": {
+      "title": "GeneratedImage",
+      "description": "Metadata for an AI-generated image created from a text prompt.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Text prompt used to generate the image."
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["SQUARE_1_1", "LANDSCAPE_16_9", "PORTRAIT_9_16", "STANDARD_4_3"],
+          "description": "Requested aspect ratio."
+        },
+        "modelName": {
+          "type": "string",
+          "description": "Gemini image generation model identifier."
+        },
+        "localFileName": {
+          "type": "string",
+          "description": "Device-local PNG filename in app filesDir."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "prompt",
+        "aspectRatio",
+        "modelName",
+        "localFileName",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile, settings, plan tier, and daily usage counters."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User-scoped AI chat sessions."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a user's conversation."
+    },
+    "/users/{userId}/generatedImages/{imageId}": {
+      "schema": { "$ref": "#/entities/GeneratedImage" },
+      "description": "Metadata for user-generated AI images."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "My AI",
+  "description": "Modern bilingual (Hindi & English) AI chatbot and image generator with chat history, Free & Premium plans, and dark purple-blue UI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
